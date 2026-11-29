@@ -36,7 +36,7 @@ export default function App() {
   const lastTriggerRef = useRef(null);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.setAttribute('data-theme', 'light');
 
     const onScroll = () => {
       const scrollY = window.scrollY + 200;
