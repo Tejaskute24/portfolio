@@ -675,7 +675,7 @@ main[id] {
               border-color 0.3s ease,
               box-shadow 0.3s ease,
               background-color 0.3s ease;
-  animation: skillBadgeFloat var(--float-dur, 7s) ease-in-out var(--float-delay, 0s) infinite alternate;
+  animation: skillBadgeFloat var(--float-dur, 28s) ease-in-out var(--float-delay, 0s) infinite alternate;
   will-change: transform;
 }
 
@@ -771,7 +771,7 @@ main[id] {
     top: auto;
     left: auto;
     transform: none !important;
-    animation: skillBadgeFloatMobile var(--float-dur, 6s) ease-in-out var(--float-delay, 0s) infinite alternate;
+    animation: skillBadgeFloatMobile var(--float-dur, 24s) ease-in-out var(--float-delay, 0s) infinite alternate;
   }
   .skill-orbit-badge:hover {
     transform: scale(1.05) !important;

@@ -153,7 +153,7 @@ export default function TechnicalSkills() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const tick = (ts) => {
-      timeRef.current = ts * 0.0005;
+      timeRef.current = ts * 0.000125; // 0.25× speed multiplier applied
       floatRefs.current.forEach((el, i) => {
         if (!el) return;
         const fy = Math.sin(timeRef.current * 0.9 + i * 0.73) * 3;
