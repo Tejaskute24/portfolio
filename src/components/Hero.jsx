@@ -88,6 +88,8 @@ export default function Hero() {
                   Tejas Sharad Kute
                 </span>
               </h1>
+              {/* Metallic gold underline with traveling reflection */}
+              <span className="hero-gold-underline mt-2 w-48 sm:w-64" />
             </div>
 
             <p className="text-base sm:text-lg text-textSecondary leading-relaxed mb-6 max-w-2xl font-sans font-light">
@@ -103,11 +105,11 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-wrap gap-4 items-center mb-8 w-full sm:w-auto">
-              <a href="#about" className="btn-luxury-primary w-full sm:w-auto text-center cursor-pointer">
+              <a href="#about" onClick={(e) => { e.preventDefault(); const el = document.getElementById('about'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }} className="btn-luxury-primary gold-border-shimmer w-full sm:w-auto text-center cursor-pointer">
                 <span>Explore My Work</span>
                 <ArrowDown className="w-4 h-4" />
               </a>
-              <a href="#contact" className="btn-luxury-secondary w-full sm:w-auto text-center">
+              <a href="#contact" className="btn-luxury-secondary gold-border-shimmer w-full sm:w-auto text-center">
                 <span>Let's Connect</span>
               </a>
             </div>

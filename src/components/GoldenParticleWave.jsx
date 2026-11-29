@@ -219,7 +219,8 @@ export default function GoldenParticleWave({ heroRef }) {
         const now = performance.now();
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
-        if (advance) uniforms.uTime.value += dt;
+        // Speed multiplier: 0.25 — animation runs at 25% of normal speed
+        if (advance) uniforms.uTime.value += dt * 0.25;
 
         mouseX += (targetMouseX - mouseX) * 0.03;
         mouseY += (targetMouseY - mouseY) * 0.03;

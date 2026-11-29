@@ -95,7 +95,7 @@
   filter: blur(26px);
   z-index: 0;
   pointer-events: none;
-  animation: portraitHaloBreath 8s ease-in-out infinite;
+  animation: portraitHaloBreath 32s ease-in-out infinite;
 }
 @keyframes portraitHaloBreath {
   0%, 100% { opacity: 0.72; transform: scale(0.99); }
@@ -129,7 +129,7 @@
     transparent 62%
   );
   transform: translateX(-60%) rotate(12deg);
-  animation: archMetallicSweep 11s ease-in-out infinite;
+  animation: archMetallicSweep 44s ease-in-out infinite;
   pointer-events: none;
   z-index: 1;
 }
@@ -263,7 +263,7 @@
   border-radius: 50%;
   background-color: var(--accent-gold);
   box-shadow: 0 0 6px var(--accent-gold-glow);
-  animation: pulseBeacon 2s infinite ease-in-out;
+  animation: pulseBeacon 8s infinite ease-in-out;
 }
 @keyframes pulseBeacon {
   0%, 100% { opacity: 0.4; transform: scale(0.9); }
@@ -482,7 +482,7 @@ main[id] {
   display: flex;
   gap: 1.5rem;
   width: max-content;
-  animation: projectMarqueeContinuous 32s linear infinite;
+  animation: projectMarqueeContinuous 128s linear infinite;
   will-change: transform;
 }
 
@@ -505,7 +505,7 @@ main[id] {
   }
   .project-marquee-track {
     gap: 1rem;
-    animation-duration: 24s;
+    animation-duration: 96s;
   }
 }
 
@@ -811,7 +811,7 @@ main[id] {
   display: flex;
   gap: 1.5rem;
   width: max-content;
-  animation: certMarqueeContinuous 30s linear infinite;
+  animation: certMarqueeContinuous 120s linear infinite;
   will-change: transform;
 }
 
@@ -834,7 +834,7 @@ main[id] {
   }
   .cert-marquee-track {
     gap: 1rem;
-    animation-duration: 22s;
+    animation-duration: 88s;
   }
 }
 

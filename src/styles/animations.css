@@ -34,32 +34,99 @@
   }
 }
 
-/* Subtle Shimmer for Champagne Accents */
+/* ── Metallic Champagne-Gold Reflection ──────────────────────────────
+   A slow-moving specular highlight that simulates real light on
+   polished metal. Applied to gold borders, portrait frame, accents.
+   Duration: 12s (normal ~3s × 4 to match 0.25× speed rule)
+─────────────────────────────────────────────────────────────────── */
+@keyframes metallicSheen {
+  0%   { background-position: -300% center; }
+  100% { background-position:  300% center; }
+}
+
+@keyframes reflectionTravel {
+  0%   { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  10%  { opacity: 0.55; }
+  90%  { opacity: 0.55; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+
+/* Hero name gold underline — traveling gleam */
+.hero-gold-underline {
+  position: relative;
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, #B99A5E 30%, #D1B77E 50%, #B99A5E 70%, transparent);
+  overflow: hidden;
+}
+.hero-gold-underline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.0) 20%,
+    rgba(255,255,255,0.75) 50%,
+    rgba(255,255,255,0.0) 80%,
+    transparent
+  );
+  animation: reflectionTravel 12s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-gold-underline::after { animation: none; }
+}
+
+/* Gold border buttons / accents — shimmer sweep */
+.gold-border-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.gold-border-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 25%,
+    rgba(209,183,126,0.28) 50%,
+    transparent 75%
+  );
+  background-size: 300% 100%;
+  animation: metallicSheen 16s linear infinite;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-border-shimmer::before { animation: none; }
+}
+
+/* ── goldShimmer for text (0.25x speed: 12s) ── */
 @keyframes goldShimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
+  0%   { background-position: 0% center; }
+  100% { background-position: 300% center; }
 }
-
 .gold-gradient-text {
-  background: linear-gradient(120deg, #7E622E 0%, #B99A5E 35%, #D1B77E 50%, #B99A5E 65%, #7E622E 100%);
-  background-size: 200% auto;
+  animation: goldShimmer 12s linear infinite;
+}
+[data-theme="light"] .gold-gradient-text {
+  background: linear-gradient(120deg, #7E622E 0%, #B99A5E 30%, #E2C991 50%, #B99A5E 70%, #7E622E 100%);
+  background-size: 300% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  display: inline-block;
+  animation: goldShimmer 12s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-gradient-text { animation: none; }
 }
 
-[data-theme="dark"] .gold-gradient-text {
-  background: linear-gradient(120deg, #B99A5E 0%, #D1B77E 35%, #E9E7E1 50%, #D1B77E 65%, #B99A5E 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+
 
 /* Editorial Typewriter cursor */
 .typewriter-cursor {
