@@ -34,15 +34,15 @@ function ContributionMatrix({ contributions, statusMessage }) {
   const getCellStyles = (level) => {
     switch (level) {
       case 1:
-        return { fill: '#3B3427', stroke: 'rgba(185, 154, 94, 0.3)' };
+        return { fill: '#D9C9A8', stroke: 'rgba(185, 154, 94, 0.3)' };
       case 2:
-        return { fill: '#665537', stroke: 'rgba(185, 154, 94, 0.5)' };
+        return { fill: '#C4A96A', stroke: 'rgba(185, 154, 94, 0.5)' };
       case 3:
-        return { fill: '#90784B', stroke: '#B99A5E' };
+        return { fill: '#B99A5E', stroke: '#9E7F3C' };
       case 4:
-        return { fill: '#D1B77E', stroke: '#E9E7E1' };
+        return { fill: '#8C6D2E', stroke: '#6B4F1A' };
       default:
-        return { fill: '#070B12', stroke: 'rgba(146, 155, 170, 0.16)' };
+        return { fill: '#EDE8DF', stroke: 'rgba(11, 20, 36, 0.1)' };
     }
   };
 
@@ -91,7 +91,7 @@ function ContributionMatrix({ contributions, statusMessage }) {
           key={`${mh.week}-${mh.label}`}
           x={32 + mh.week * step}
           y={12}
-          fill="#929BAA"
+          fill="#6B7280"
           fontFamily="var(--font-mono)"
           fontSize="9.5"
           fontWeight="600"
@@ -107,7 +107,7 @@ function ContributionMatrix({ contributions, statusMessage }) {
             key={label}
             x={6}
             y={idx * step + 32}
-            fill="#929BAA"
+            fill="#6B7280"
             fontFamily="var(--font-mono)"
             fontSize="8.5"
             fontWeight="500"
