@@ -123,13 +123,13 @@ export default function TechnicalSkills() {
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
       const bg = ctx.createRadialGradient(w*.5, h*.45, 0, w*.5, h*.5, Math.max(w,h)*.9);
-      bg.addColorStop(0,   '#0d1828');
-      bg.addColorStop(0.6, '#080e1b');
-      bg.addColorStop(1,   '#030509');
+      bg.addColorStop(0,   '#FAF7F2');
+      bg.addColorStop(0.6, '#F5F1E8');
+      bg.addColorStop(1,   '#ECE7DC');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
 
       const glow = ctx.createRadialGradient(w*.5, h*.52, 0, w*.5, h*.52, w*.38);
-      glow.addColorStop(0, 'rgba(185,154,94,0.09)');
+      glow.addColorStop(0, 'rgba(185,154,94,0.12)');
       glow.addColorStop(1, 'rgba(185,154,94,0)');
       ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
 
@@ -168,7 +168,7 @@ export default function TechnicalSkills() {
   return (
     <section
       id="skills"
-      style={{ background: 'linear-gradient(180deg,#050a12 0%,#070b18 100%)', padding: '72px 0 60px' }}
+      style={{ background: 'linear-gradient(180deg,#FAF7F2 0%,#F3EFE6 100%)', padding: '72px 0 60px' }}
     >
       {/* ── heading ── */}
       <div style={{ textAlign: 'center', marginBottom: 24, position: 'relative', zIndex: 2 }}>
@@ -275,11 +275,11 @@ export default function TechnicalSkills() {
                     fontWeight: skill.size === 'lg' ? 700 : 600,
                     whiteSpace: 'nowrap',
                     letterSpacing: '0.01em',
-                    background: 'rgba(8,15,30,0.92)',
+                    background: 'rgba(255,255,255,0.92)',
                     border: isMastered
-                      ? '1px solid rgba(74,127,203,0.5)'
-                      : '1px solid rgba(196,160,74,0.6)',
-                    color: isMastered ? '#b8ccec' : '#d4b46a',
+                      ? '1px solid rgba(74,127,203,0.45)'
+                      : '1px solid rgba(185,154,94,0.55)',
+                    color: isMastered ? '#0B1424' : '#7E622E',
                     boxShadow: isMastered
                       ? '0 2px 14px rgba(74,127,203,0.14)'
                       : '0 2px 14px rgba(196,160,74,0.18)',
@@ -321,8 +321,8 @@ export default function TechnicalSkills() {
         ].map(cat => (
           <div key={cat.label} style={{
             textAlign:'center', padding:'10px 8px', borderRadius:14,
-            background:'rgba(8,15,30,0.78)',
-            border:'1px solid rgba(185,154,94,0.14)',
+            background:'rgba(255,255,255,0.85)',
+            border:'1px solid rgba(185,154,94,0.25)',
             backdropFilter:'blur(8px)',
           }}>
             <div style={{ fontFamily:'monospace', fontSize:9, letterSpacing:'0.1em', textTransform:'uppercase', color:'#4a5568', marginBottom:3 }}>{cat.label}</div>
