@@ -123,21 +123,21 @@
   background: linear-gradient(
     115deg,
     transparent 38%,
-    rgba(209, 183, 126, 0.45) 48%,
-    rgba(233, 231, 225, 0.55) 50%,
-    rgba(209, 183, 126, 0.45) 52%,
+    rgba(209, 183, 126, 0.72) 47%,
+    rgba(255, 252, 240, 0.92) 50%,
+    rgba(209, 183, 126, 0.72) 53%,
     transparent 62%
   );
-  transform: translateX(-60%) rotate(12deg);
-  animation: archMetallicSweep 44s ease-in-out infinite;
+  transform: translateX(-65%) rotate(12deg);
+  animation: archMetallicSweep 44s linear infinite;
   pointer-events: none;
   z-index: 1;
 }
 @keyframes archMetallicSweep {
-  0%, 15% { transform: translateX(-65%) rotate(12deg); opacity: 0; }
-  35% { opacity: 0.85; }
-  65% { opacity: 0.85; }
-  85%, 100% { transform: translateX(65%) rotate(12deg); opacity: 0; }
+  0% { transform: translateX(-65%) rotate(12deg); opacity: 0; }
+  5% { opacity: 0.95; }
+  95% { opacity: 0.95; }
+  100% { transform: translateX(65%) rotate(12deg); opacity: 0; }
 }
 .portrait-container:hover .portrait-arch-frame {
   box-shadow: 0 28px 64px -16px rgba(185, 154, 94, 0.32);
