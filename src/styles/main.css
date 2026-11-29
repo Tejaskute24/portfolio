@@ -1,11 +1,11 @@
 /* CSS Custom Properties & Design Tokens — Deep Obsidian × Midnight Navy × Antique Gold */
 :root {
-  /* Light Theme Fallback (Off-White & Midnight Navy) */
-  --bg-primary: #F4F2ED;
-  --bg-section-midnight: #ECE9E1;
-  --bg-section-navy: #E5E0D5;
+  /* Warm White & Midnight Navy Theme */
+  --bg-primary: #FAF7F2;
+  --bg-section-midnight: #F3EFE6;
+  --bg-section-navy: #ECE7DC;
   --bg-secondary: #FFFFFF;
-  --bg-tertiary: #EAE7DF;
+  --bg-tertiary: #F5F1E8;
   --bg-elevated: #FFFFFF;
 
   /* Antique Gold & Champagne Accents */
