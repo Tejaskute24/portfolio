@@ -274,7 +274,6 @@
 .btn-luxury-primary {
   background-color: var(--accent-gold);
   color: #070B12;
-  font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: 0.04em;
   padding: 0.875rem 2rem;
@@ -338,13 +337,7 @@
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  background-color: #070B12;
-  background-image:
-    radial-gradient(ellipse 65% 48% at 62% 72%, rgba(18, 29, 48, 0.55) 0%, rgba(11, 20, 36, 0.35) 52%, transparent 100%),
-    radial-gradient(ellipse 55% 60% at 24% 42%, rgba(7, 11, 18, 0.94) 0%, transparent 100%);
-}
-html[data-theme="light"] #particles-js {
-  background-color: var(--bg-section-midnight);
+  background-color: var(--bg-primary);
   background-image: none;
 }
 
@@ -387,7 +380,7 @@ html[data-theme="light"] #particles-js {
 }
 .carousel-control:hover {
   background-color: var(--accent-gold);
-  color: #070B12;
+  color: var(--bg-primary);
   border-color: var(--accent-gold);
 }
 .carousel-prev {
@@ -586,7 +579,7 @@ main[id] {
 
 .hackathon-deck-btn:hover {
   background-color: var(--accent-gold);
-  color: #070B12;
+  color: var(--bg-primary);
   border-color: var(--accent-gold);
 }
 
@@ -639,9 +632,8 @@ main[id] {
   min-height: 580px;
   border-radius: 16px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 68% 54% at 50% 44%, rgba(18, 29, 48, 0.78) 0%, rgba(11, 20, 36, 0.94) 55%, #070B12 100%);
-  border: 1px solid rgba(185, 154, 94, 0.2);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-gold);
   box-shadow: var(--shadow-luxury);
 }
 
@@ -673,12 +665,12 @@ main[id] {
   white-space: nowrap;
   user-select: none;
   cursor: default;
-  background: linear-gradient(180deg, rgba(24, 35, 55, 0.88) 0%, rgba(11, 20, 36, 0.92) 100%);
+  background: var(--bg-secondary);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--text-primary);
-  border: 1px solid rgba(185, 154, 94, 0.32);
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(233, 231, 225, 0.08);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-luxury), inset 0 1px 0 rgba(185, 154, 94, 0.08);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.3s ease,
               box-shadow 0.3s ease,
@@ -701,9 +693,9 @@ main[id] {
   font-size: 0.84rem;
   font-weight: 600;
   padding: 0.52rem 1.1rem;
-  border-color: rgba(209, 183, 126, 0.65);
-  background: linear-gradient(180deg, rgba(28, 41, 64, 0.92) 0%, rgba(12, 20, 36, 0.95) 100%);
-  box-shadow: 0 10px 28px -8px rgba(185, 154, 94, 0.32), inset 0 1px 0 rgba(209, 183, 126, 0.22);
+  border-color: rgba(185, 154, 94, 0.65);
+  background: var(--bg-elevated);
+  box-shadow: 0 10px 28px -8px rgba(185, 154, 94, 0.22), inset 0 1px 0 rgba(209, 183, 126, 0.18);
 }
 
 /* Tier 2: Secondary Skills */
@@ -741,7 +733,7 @@ main[id] {
 .skill-orbit-badge:hover {
   z-index: 40 !important;
   border-color: var(--accent-gold-light);
-  background: rgba(24, 35, 55, 0.96);
+  background: var(--bg-elevated);
   color: var(--text-primary);
   box-shadow: 0 12px 30px -8px rgba(185, 154, 94, 0.42);
   animation-play-state: paused;

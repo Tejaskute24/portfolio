@@ -279,7 +279,7 @@ export default function TechnicalSkills() {
                     border: isMastered
                       ? '1px solid rgba(74,127,203,0.45)'
                       : '1px solid rgba(185,154,94,0.55)',
-                    color: isMastered ? '#0B1424' : '#7E622E',
+                    color: isMastered ? 'var(--text-primary)' : '#7E622E',
                     boxShadow: isMastered
                       ? '0 2px 14px rgba(74,127,203,0.14)'
                       : '0 2px 14px rgba(196,160,74,0.18)',

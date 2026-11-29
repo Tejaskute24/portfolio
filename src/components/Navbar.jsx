@@ -97,7 +97,7 @@ export default function Navbar({ activeSection, onOpenResume }) {
             <button
               type="button"
               onClick={(e) => onOpenResume(e.currentTarget)}
-              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md border border-accentGold text-[11px] font-mono tracking-wider uppercase font-semibold text-accentGold hover:bg-accentGold hover:text-[#070B12] transition duration-300"
+              className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md border border-accentGold text-[11px] font-mono tracking-wider uppercase font-semibold text-accentGold hover:bg-accentGold hover:text-bgPrimary transition duration-300"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
