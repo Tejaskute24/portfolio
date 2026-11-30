@@ -33,7 +33,7 @@ export default function Education() {
               Year: 2025
             </span>
             <h3 className="text-xl font-bold mt-3 text-textPrimary">HSC (12th Grade — Science)</h3>
-            <p className="text-sm text-textSecondary font-medium mt-1">R.P. Junior College</p>
+            <p className="text-sm text-textSecondary font-medium mt-1">Sawarajya Senior Secondary School</p>
             <p className="text-textSecondary text-sm mt-2 font-mono">
               Academic Score: <span className="text-accentGold font-bold">81%</span>
             </p>
