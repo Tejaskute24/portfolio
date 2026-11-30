@@ -1,33 +1,33 @@
 /* CSS Custom Properties & Design Tokens — Deep Obsidian × Midnight Navy × Antique Gold */
 :root {
-  /* Warm White & Midnight Navy Theme */
-  --bg-primary: #FAF7F2;
-  --bg-section-midnight: #F3EFE6;
-  --bg-section-navy: #ECE7DC;
-  --bg-secondary: #FFFFFF;
-  --bg-tertiary: #F5F1E8;
-  --bg-elevated: #FFFFFF;
+  /* Warm Ivory × Champagne Gold × Antique Gold × Charcoal */
+  --bg-primary: #F8F5ED;
+  --bg-section-midnight: #F8F5ED;
+  --bg-section-navy: #F1EBDD;
+  --bg-secondary: #FFFCF6;
+  --bg-tertiary: #F1EBDD;
+  --bg-elevated: #FFFCF6;
 
-  /* Antique Gold & Champagne Accents */
-  --accent-gold: #B99A5E;
-  --accent-gold-muted: #B99A5E;
-  --accent-gold-light: #D1B77E;
-  --accent-gold-dark: #7E622E;
-  --accent-gold-glow: rgba(185, 154, 94, 0.15);
-  --accent-gold-border: rgba(185, 154, 94, 0.4);
+  /* Champagne Gold & Antique Gold Accents */
+  --accent-gold: #B58A45;
+  --accent-gold-muted: #B58A45;
+  --accent-gold-light: #E5C782;
+  --accent-gold-dark: #8C682F;
+  --accent-gold-glow: rgba(209, 174, 112, 0.18);
+  --accent-gold-border: rgba(181, 138, 69, 0.42);
 
-  /* Typography Colours on Light */
-  --text-primary: #0B1424;
-  --text-secondary: #475467;
-  --text-muted: #667085;
+  /* Typography Colours on Warm Ivory */
+  --text-primary: #20232A;
+  --text-secondary: #77766F;
+  --text-muted: #77766F;
 
   /* Borders, Status & Shadows */
-  --border: rgba(11, 20, 36, 0.1);
-  --border-gold: rgba(185, 154, 94, 0.45);
+  --border: rgba(32, 35, 42, 0.1);
+  --border-gold: rgba(181, 138, 69, 0.45);
   --color-success: #287A58;
   --color-error: #C14F4F;
-  --shadow-luxury: 0 16px 40px -12px rgba(7, 11, 18, 0.08);
-  --shadow-gold: 0 20px 48px -12px rgba(185, 154, 94, 0.16);
+  --shadow-luxury: 0 16px 40px -12px rgba(32, 35, 42, 0.08);
+  --shadow-gold: 0 20px 48px -12px rgba(181, 138, 69, 0.16);
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;

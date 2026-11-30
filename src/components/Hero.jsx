@@ -105,11 +105,11 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-wrap gap-4 items-center mb-8 w-full sm:w-auto">
-              <a href="#about" onClick={(e) => { e.preventDefault(); const el = document.getElementById('about'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }} className="btn-luxury-primary gold-border-shimmer w-full sm:w-auto text-center cursor-pointer">
+              <a href="#about" onClick={(e) => { e.preventDefault(); const el = document.getElementById('about'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }} className="btn-luxury-primary gold-hover-shimmer w-full sm:w-auto text-center cursor-pointer">
                 <span>Explore My Work</span>
                 <ArrowDown className="w-4 h-4" />
               </a>
-              <a href="#contact" className="btn-luxury-secondary gold-border-shimmer w-full sm:w-auto text-center">
+              <a href="#contact" className="btn-luxury-secondary gold-hover-shimmer w-full sm:w-auto text-center">
                 <span>Let's Connect</span>
               </a>
             </div>

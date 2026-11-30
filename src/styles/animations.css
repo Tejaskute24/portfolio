@@ -35,29 +35,23 @@
 }
 
 /* ── Metallic Champagne-Gold Reflection ──────────────────────────────
-   A slow-moving specular highlight that simulates real light on
-   polished metal. Applied to gold borders, portrait frame, accents.
-   Duration: 12s (normal ~3s × 4 to match 0.25× speed rule)
+   0.10x playback speed (10s base -> 100s) for continuous reflections
+   0.25x playback speed for button hover shimmer & scroll reveals
 ─────────────────────────────────────────────────────────────────── */
-@keyframes metallicSheen {
-  0%   { background-position: -300% center; }
-  100% { background-position:  300% center; }
-}
-
 @keyframes reflectionTravel {
   0%   { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
-  10%  { opacity: 0.95; }
-  90%  { opacity: 0.95; }
+  8%   { opacity: 0.95; }
+  92%  { opacity: 0.95; }
   100% { transform: translateX(260%) skewX(-18deg); opacity: 0; }
 }
 
-/* Hero name gold underline — traveling gleam */
+/* Hero name gold underline — traveling gleam (0.10x = 100s) */
 .hero-gold-underline {
   position: relative;
   display: block;
   height: 2.5px;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, #7E622E 20%, #B99A5E 50%, #7E622E 80%, transparent);
+  background: linear-gradient(90deg, transparent, #B58A45 20%, #D1AE70 50%, #B58A45 80%, transparent);
   overflow: hidden;
 }
 .hero-gold-underline::after {
@@ -65,28 +59,32 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 35%;
+  width: 32%;
   height: 100%;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 250, 235, 0.0) 15%,
-    rgba(255, 252, 240, 0.95) 50%,
-    rgba(255, 250, 235, 0.0) 85%,
+    rgba(229, 199, 130, 0.0) 15%,
+    rgba(255, 252, 246, 0.95) 50%,
+    rgba(229, 199, 130, 0.0) 85%,
     transparent
   );
-  animation: reflectionTravel 12s linear infinite;
+  animation: reflectionTravel 100s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-gold-underline::after { animation: none; }
 }
 
-/* Gold border buttons / accents — metallic border shimmer */
-.gold-border-shimmer {
+/* Button hover shimmer (0.25x speed = 1.2s, hover-only, not continuous) */
+.gold-hover-shimmer {
   position: relative;
   overflow: hidden;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 1.2s ease,
+              background-color 1.2s ease;
 }
-.gold-border-shimmer::before {
+.gold-hover-shimmer::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -95,40 +93,63 @@
   background: linear-gradient(
     105deg,
     transparent 28%,
-    rgba(209, 183, 126, 0.85) 44%,
-    rgba(255, 252, 240, 0.98) 50%,
-    rgba(209, 183, 126, 0.85) 56%,
+    rgba(229, 199, 130, 0.85) 44%,
+    rgba(255, 252, 246, 0.98) 50%,
+    rgba(229, 199, 130, 0.85) 56%,
     transparent 72%
   );
   background-size: 300% 100%;
+  background-position: -150% center;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: metallicSheen 16s linear infinite;
+  opacity: 0;
+  transition: background-position 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
   pointer-events: none;
 }
+.gold-hover-shimmer:hover::before {
+  opacity: 1;
+  background-position: 150% center;
+}
+.gold-hover-shimmer svg {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gold-hover-shimmer:hover svg {
+  transform: translateY(2px);
+}
 @media (prefers-reduced-motion: reduce) {
-  .gold-border-shimmer::before { animation: none; }
+  .gold-hover-shimmer,
+  .gold-hover-shimmer::before,
+  .gold-hover-shimmer svg {
+    transition: none !important;
+  }
 }
 
-/* ── goldShimmer for text (0.25x speed: 12s) ── */
-@keyframes goldShimmer {
-  0%   { background-position: 0% center; }
-  100% { background-position: 300% center; }
-}
-.gold-gradient-text {
-  animation: goldShimmer 12s linear infinite;
-}
+/* Static Champagne-Gold Name Typography (no animation on name itself) */
 [data-theme="light"] .gold-gradient-text {
-  background: linear-gradient(120deg, #7E622E 0%, #B99A5E 30%, #E2C991 50%, #B99A5E 70%, #7E622E 100%);
-  background-size: 300% auto;
+  background: linear-gradient(120deg, #8C682F 0%, #B58A45 35%, #D1AE70 55%, #B58A45 80%, #8C682F 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: goldShimmer 12s linear infinite;
+}
+
+/* Scroll Reveal Transitions (0.25x speed = 1.6s) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .gold-gradient-text { animation: none; }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 

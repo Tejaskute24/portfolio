@@ -123,13 +123,15 @@
   background: linear-gradient(
     115deg,
     transparent 38%,
-    rgba(209, 183, 126, 0.72) 47%,
-    rgba(255, 252, 240, 0.92) 50%,
-    rgba(209, 183, 126, 0.72) 53%,
+    rgba(181, 138, 69, 0.55) 45%,
+    rgba(229, 199, 130, 0.85) 49%,
+    rgba(255, 252, 246, 0.95) 50%,
+    rgba(229, 199, 130, 0.85) 51%,
+    rgba(181, 138, 69, 0.55) 55%,
     transparent 62%
   );
   transform: translateX(-65%) rotate(12deg);
-  animation: archMetallicSweep 44s linear infinite;
+  animation: archMetallicSweep 100s linear infinite;
   pointer-events: none;
   z-index: 1;
 }

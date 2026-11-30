@@ -24,6 +24,7 @@ export default function GoldenParticleWave({ heroRef }) {
       if (typeof cleanup === 'function') cleanup();
 
       const tier = getDeviceTier();
+      if (tier === 'mobile') return null;
       let width = container.clientWidth || window.innerWidth;
       let height = container.clientHeight || window.innerHeight;
 
@@ -219,8 +220,8 @@ export default function GoldenParticleWave({ heroRef }) {
         const now = performance.now();
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
-        // Speed multiplier: 0.25 — animation runs at 25% of normal speed
-        if (advance) uniforms.uTime.value += dt * 0.25;
+        // Speed multiplier: 0.10 — bottom gold reflection runs at 10% of normal speed
+        if (advance) uniforms.uTime.value += dt * 0.10;
 
         mouseX += (targetMouseX - mouseX) * 0.03;
         mouseY += (targetMouseY - mouseY) * 0.03;

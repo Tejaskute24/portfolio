@@ -53,7 +53,31 @@ export default function App() {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+
+    // Scroll-reveal observer (0.25x speed = 1.6s)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sections = Array.from(document.querySelectorAll('#portfolio-main-content section'));
+    let observer = null;
+    if (!prefersReduced && 'IntersectionObserver' in window) {
+      sections.forEach((sec) => sec.classList.add('reveal-section'));
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: '0px 0px -40px 0px' }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (observer) observer.disconnect();
+    };
   }, []);
 
   const restoreFocus = () => {
