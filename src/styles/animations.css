@@ -64,9 +64,11 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(229, 199, 130, 0.0) 15%,
-    rgba(255, 252, 246, 0.95) 50%,
-    rgba(229, 199, 130, 0.0) 85%,
+    rgba(140, 104, 47, 0.75) 20%,
+    rgba(229, 199, 130, 0.95) 42%,
+    rgba(255, 252, 246, 1.0) 50%,
+    rgba(229, 199, 130, 0.95) 58%,
+    rgba(140, 104, 47, 0.75) 80%,
     transparent
   );
   animation: reflectionTravel 100s linear infinite;

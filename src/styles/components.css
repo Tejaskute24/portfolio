@@ -122,13 +122,13 @@
   inset: -40%;
   background: linear-gradient(
     115deg,
-    transparent 38%,
-    rgba(181, 138, 69, 0.55) 45%,
-    rgba(229, 199, 130, 0.85) 49%,
-    rgba(255, 252, 246, 0.95) 50%,
-    rgba(229, 199, 130, 0.85) 51%,
-    rgba(181, 138, 69, 0.55) 55%,
-    transparent 62%
+    transparent 35%,
+    rgba(140, 104, 47, 0.72) 43%,
+    rgba(229, 199, 130, 0.92) 48%,
+    rgba(255, 252, 246, 0.98) 50%,
+    rgba(229, 199, 130, 0.92) 52%,
+    rgba(140, 104, 47, 0.72) 57%,
+    transparent 65%
   );
   transform: translateX(-65%) rotate(12deg);
   animation: archMetallicSweep 100s linear infinite;

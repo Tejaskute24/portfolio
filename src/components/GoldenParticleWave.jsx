@@ -150,7 +150,7 @@ export default function GoldenParticleWave({ heroRef }) {
         uniforms,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         vertexShader: `
           attribute vec3 aColor;
           attribute float aSize;
