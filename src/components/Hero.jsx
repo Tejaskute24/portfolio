@@ -77,9 +77,9 @@ export default function Hero() {
             </div>
 
             <div className="mb-3 max-w-2xl">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-textPrimary leading-[1.15]">
+              <p className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-textPrimary leading-[1.15]">
                 Building Digital Experiences with Purpose &amp; Precision.
-              </h2>
+              </p>
             </div>
 
             <div className="mb-6">
