@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Mail, Phone } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './Icons.jsx';
+import { GITHUB_STATS } from '../data/githubStats.js';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -141,7 +142,7 @@ export default function Contact() {
             </a>
 
             <a
-              href="https://github.com/tejaskute284-dotcom"
+              href={GITHUB_STATS.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="premium-card flex items-center gap-4 relative block"
@@ -151,7 +152,7 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-[11px] text-textMuted font-mono uppercase tracking-wider">GitHub Repositories</p>
-                <p className="font-medium text-textPrimary text-sm font-sans">tejaskute284-dotcom</p>
+                <p className="font-medium text-textPrimary text-sm font-sans">{GITHUB_STATS.username}</p>
               </div>
             </a>
           </div>

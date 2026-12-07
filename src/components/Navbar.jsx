@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FileText, Menu, X } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './Icons.jsx';
+import { GITHUB_STATS } from '../data/githubStats.js';
 
 /* Smooth-scroll to section with 80 px navbar offset */
 function scrollToSection(id) {
@@ -104,7 +105,7 @@ export default function Navbar({ activeSection, onOpenResume }) {
             </button>
 
             <a
-              href="https://github.com/tejaskute284-dotcom"
+              href={GITHUB_STATS.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex p-2 rounded-md bg-bgSecondary border border-border text-textSecondary hover:text-accentGold transition duration-300"
@@ -206,7 +207,7 @@ export default function Navbar({ activeSection, onOpenResume }) {
 
         <div className="pt-6 border-t border-border flex items-center justify-around">
           <a
-            href="https://github.com/tejaskute284-dotcom"
+            href={GITHUB_STATS.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="p-3 rounded-md bg-bgTertiary border border-border text-textSecondary hover:text-accentGold transition"

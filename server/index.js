@@ -89,7 +89,7 @@ app.get('/api/github', async (_req, res) => {
     return res.json(githubCache.data);
   }
 
-  const username = GITHUB_STATS.username || 'tejaskute284-dotcom';
+  const username = GITHUB_STATS.username || 'tejaskute24';
   let totalContributions = null;
   let longestStreak = null;
   let liveContributions = null;

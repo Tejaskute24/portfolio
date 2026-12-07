@@ -38,5 +38,5 @@ npm start        # Run production server
 ## Author
 
 - **Email**: [tejaskute284@gmail.com](mailto:tejaskute284@gmail.com)
-- **GitHub**: [@tejaskute284-dotcom](https://github.com/tejaskute284-dotcom)
+- **GitHub**: [@tejaskute24](https://github.com/tejaskute24)
 - **LinkedIn**: [Tejas Kute](https://linkedin.com/in/tejas-kute-512aa2363)

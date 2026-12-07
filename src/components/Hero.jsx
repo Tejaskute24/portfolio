@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Award, Mail } from 'lucide-react';
 import GoldenParticleWave from './GoldenParticleWave.jsx';
 import { GitHubIcon, LinkedInIcon } from './Icons.jsx';
+import { GITHUB_STATS } from '../data/githubStats.js';
 
 const TAGLINES = [
   'Crafting intelligent AI/ML systems with architectural precision.',
@@ -116,7 +117,7 @@ export default function Hero() {
 
             <div className="flex flex-wrap items-center gap-6 pt-6 border-t border-border/80 w-full max-w-xl text-[11px] font-mono text-textSecondary">
               <a
-                href="https://github.com/tejaskute284-dotcom"
+                href={GITHUB_STATS.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 hover:text-accentGold transition"

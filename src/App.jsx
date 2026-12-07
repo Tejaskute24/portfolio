@@ -12,6 +12,7 @@ import TechnicalSkills from './components/TechnicalSkills.jsx';
 import ResearchVision from './components/ResearchVision.jsx';
 import Contact from './components/Contact.jsx';
 import { GitHubIcon, LinkedInIcon } from './components/Icons.jsx';
+import { GITHUB_STATS } from './data/githubStats.js';
 import { CertificateModal, ResumeModal, VerifyModal } from './components/Modals.jsx';
 
 const SECTION_IDS = [
@@ -136,7 +137,7 @@ export default function App() {
 
             <div className="flex gap-4">
               <a
-                href="https://github.com/tejaskute284-dotcom"
+                href={GITHUB_STATS.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2.5 rounded-md bg-bgTertiary text-textSecondary hover:text-accentGold transition border border-border"

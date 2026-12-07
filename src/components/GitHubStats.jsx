@@ -3,12 +3,21 @@ import { FolderGit2 } from 'lucide-react';
 import { GITHUB_STATS } from '../data/githubStats.js';
 import { GitHubIcon } from './Icons.jsx';
 
-function ContributionMatrix({ contributions, statusMessage }) {
+function ContributionMatrix({ contributions, loading, statusMessage }) {
+  if (loading && (!Array.isArray(contributions) || contributions.length === 0)) {
+    return (
+      <div className="py-10 px-4 flex flex-col items-center justify-center gap-3 animate-pulse">
+        <div className="w-full h-28 rounded bg-border/30" />
+        <p className="text-xs font-mono text-textMuted">Loading live GitHub contribution matrix...</p>
+      </div>
+    );
+  }
+
   if (!Array.isArray(contributions) || contributions.length === 0) {
     return (
       <div className="py-10 px-4 text-center flex flex-col items-center justify-center gap-2">
         <p className="text-xs font-mono text-textSecondary">
-          {statusMessage || 'Live GitHub contribution graph is currently unavailable.'}
+          {statusMessage || 'Live graph temporarily unavailable – visit GitHub profile for full history.'}
         </p>
         <a
           href={GITHUB_STATS.profileUrl}
@@ -149,26 +158,6 @@ function ContributionMatrix({ contributions, statusMessage }) {
 
 const CACHE_KEY = 'gh_contributions_cache_v1';
 
-function buildFallbackContributions() {
-  const result = [];
-  const today = new Date();
-  for (let i = 364; i >= 0; i--) {
-    const d = new Date(today.getTime() - i * 86400000);
-    const dateStr = d.toISOString().slice(0, 10);
-    // Deterministic activity pattern weighted toward recent months
-    const recency = i < 120 ? 0.42 : 0.18;
-    const hash = Math.abs(Math.sin(i * 12.9898 + 78.233)) % 1;
-    let level = 0;
-    let count = 0;
-    if (hash < recency) {
-      level = hash < recency * 0.15 ? 4 : hash < recency * 0.35 ? 3 : hash < recency * 0.65 ? 2 : 1;
-      count = level * 2;
-    }
-    result.push({ date: dateStr, count, level });
-  }
-  return result;
-}
-
 function readCachedContributions() {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
@@ -181,14 +170,42 @@ function readCachedContributions() {
   return null;
 }
 
+async function fetchWithTimeoutAndRetry(url, outerSignal, retries = 2) {
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const timeoutController = new AbortController();
+    const timer = setTimeout(() => timeoutController.abort(), 10000);
+    const onOuterAbort = () => timeoutController.abort();
+    if (outerSignal) outerSignal.addEventListener('abort', onOuterAbort, { once: true });
+
+    try {
+      const res = await fetch(url, { signal: timeoutController.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
+      return await res.json();
+    } catch (err) {
+      clearTimeout(timer);
+      lastError = err;
+      if (outerSignal?.aborted) throw err;
+      if (attempt < retries) {
+        await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+      }
+    } finally {
+      if (outerSignal) outerSignal.removeEventListener('abort', onOuterAbort);
+    }
+  }
+  throw lastError;
+}
+
 export default function GitHubStats() {
   const cached = readCachedContributions();
   const [stats, setStats] = useState({
-    totalContributions: cached?.total || GITHUB_STATS.totalCommits,
+    totalContributions: cached?.total ?? null,
     totalRepos: GITHUB_STATS.totalRepos,
-    longestStreak: cached?.streak || GITHUB_STATS.longestStreak,
-    contributions: cached?.contributions || buildFallbackContributions(),
-    summaryText: `${cached?.total || GITHUB_STATS.totalCommits} contributions in the last year`,
+    longestStreak: cached?.streak ?? null,
+    contributions: cached?.contributions || null,
+    loading: !cached,
+    summaryText: cached?.total != null ? `${cached.total} contributions in the last year` : 'GitHub Contribution Activity',
     statusMessage: null
   });
 
@@ -218,56 +235,60 @@ export default function GitHubStats() {
 
     async function loadGitHub() {
       const username = GITHUB_STATS.username;
+      const directUrl = `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`;
       try {
-        /* ── Fetch directly from public contributions API (no backend needed) ── */
-        const res = await fetch(
-          `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(username)}?y=last`,
-          { signal: controller.signal }
-        );
-
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+        let data;
+        try {
+          data = await fetchWithTimeoutAndRetry(directUrl, controller.signal, 2);
+        } catch (directErr) {
+          console.error('Direct GitHub contributions fetch failed, trying /api/github fallback:', directErr);
+          data = await fetchWithTimeoutAndRetry('/api/github', controller.signal, 1);
+        }
         if (cancelled) return;
 
         const contributions = Array.isArray(data.contributions) ? data.contributions : [];
-        const total = (data.total && typeof data.total.lastYear === 'number')
-          ? data.total.lastYear
-          : GITHUB_STATS.totalCommits;
-        const streak = computeStreak(contributions);
+        const total =
+          data.total && typeof data.total.lastYear === 'number'
+            ? data.total.lastYear
+            : typeof data.total === 'number'
+              ? data.total
+              : contributions.reduce((sum, item) => sum + (typeof item?.count === 'number' ? item.count : 0), 0);
+        const streak = typeof data.longestStreak === 'number' ? data.longestStreak : computeStreak(contributions);
 
         if (contributions.length > 0) {
-          const finalStreak = streak || GITHUB_STATS.longestStreak;
           try {
             localStorage.setItem(CACHE_KEY, JSON.stringify({
               total,
-              streak: finalStreak,
+              streak,
               contributions
             }));
           } catch { /* ignore storage quota errors */ }
           setStats({
             totalContributions: total,
             totalRepos: GITHUB_STATS.totalRepos,
-            longestStreak: finalStreak,
+            longestStreak: streak,
             contributions,
+            loading: false,
             summaryText: `${total} contributions in the last year`,
             statusMessage: null
           });
         } else {
           setStats((prev) => ({
             ...prev,
-            summaryText: `${total} contributions in the last year`,
-            statusMessage: null
+            loading: false,
+            summaryText: prev.contributions ? prev.summaryText : 'GitHub Contribution Activity',
+            statusMessage: prev.contributions ? null : 'Live graph temporarily unavailable – visit GitHub profile for full history.'
           }));
         }
-      } catch {
+      } catch (err) {
         if (cancelled) return;
-        /* ── Keep cached or fallback contribution matrix on network failure ── */
-        setStats((prev) => ({ ...prev, statusMessage: null }));
+        console.error('GitHub contributions load failed (direct & /api/github):', err);
         setStats((prev) => ({
           ...prev,
-          contributions: null,
-          summaryText: `${GITHUB_STATS.totalCommits}+ contributions in the last year`,
-          statusMessage: 'Live graph temporarily unavailable — visit GitHub profile for full history.'
+          loading: false,
+          statusMessage: prev.contributions
+            ? null
+            : 'Live graph temporarily unavailable – visit GitHub profile for full history.'
         }));
       }
     }
@@ -352,10 +373,12 @@ export default function GitHubStats() {
               <h3 className="text-xl font-bold text-textPrimary">{stats.summaryText}</h3>
             </div>
             <div className="flex items-center gap-3">
-              <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-mono text-accentGoldMuted px-3 py-1 rounded-full border border-borderGold bg-bgTertiary">
-                <span className="w-2 h-2 rounded-full bg-accentGoldMuted animate-pulse" />
-                <span>Active Sprint: 260+ Commits</span>
-              </span>
+              {typeof stats.totalContributions === 'number' && (
+                <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-mono text-accentGoldMuted px-3 py-1 rounded-full border border-borderGold bg-bgTertiary">
+                  <span className="w-2 h-2 rounded-full bg-accentGoldMuted animate-pulse" />
+                  <span>{stats.totalContributions} Contributions</span>
+                </span>
+              )}
               <a
                 href={GITHUB_STATS.profileUrl}
                 target="_blank"
@@ -369,7 +392,7 @@ export default function GitHubStats() {
           </div>
 
           <div className="overflow-x-auto rounded-lg bg-bgTertiary p-5 border border-border shadow-inner">
-            <ContributionMatrix contributions={stats.contributions} statusMessage={stats.statusMessage} />
+            <ContributionMatrix contributions={stats.contributions} loading={stats.loading} statusMessage={stats.statusMessage} />
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mt-4 pt-3 border-t border-border/50 text-[11px] font-mono text-textMuted">

@@ -10,12 +10,12 @@ export const PROJECTS = [
     imgAlt: 'FlowState UI Preview',
     desc: 'FlowState is a next-generation productivity dashboard that combines a Kanban task manager, a fully custom Pomodoro timer, rich-text note-taking, and a live habit tracker, all rendered with cinematic depth via custom CSS shadows and intentional micro-interactions.',
     collaborators: [
-      { name: 'Tejas Kute', url: 'https://github.com/tejaskute284-dotcom', owner: true },
+      { name: 'Tejas Kute', url: 'https://github.com/tejaskute24', owner: true },
       { name: 'Miss Shreya Desai', url: 'https://github.com/shreyaaspires-cloud' },
       { name: 'Mr. Aaryan Raorane', url: 'https://github.com/WisdomKingAR' }
     ],
     tags: ['React 18', 'Vite 6', 'Tailwind CSS 4', 'Framer Motion 12', 'Lenis', 'Lucide React', 'Inter'],
-    github: 'https://github.com/tejaskute284-dotcom/flowstate.git',
+    github: 'https://github.com/tejaskute24/flowstate.git',
     footer: 'Intent OS · Cinematic Shadows'
   },
   {
@@ -28,7 +28,7 @@ export const PROJECTS = [
     imgAlt: 'CivicFix Platform Preview',
     desc: 'CivicFix is a full-stack civic issue reporting platform where citizens photograph urban problems (potholes, broken streetlights, overflowing bins) and get a 60-second submission flow. The backend auto-deduplicates reports using PostGIS geospatial clustering (500 m radius), scores complaint priority 1–100 via a 4-factor model (Hazard Baseline 35 %, Volume Log-Curve 25 %, Proximity to Schools/Hospitals 25 %, SLA Breach Progression 15 %), and requires Gemini Vision before-after photo verification before marking an issue resolved. Includes an anti-spam engine and clustered GeoJSON map feeds.',
     collaborators: [
-      { name: 'Tejas Kute',      url: 'https://github.com/tejaskute284-dotcom', owner: true },
+      { name: 'Tejas Kute',      url: 'https://github.com/tejaskute24', owner: true },
       { name: 'Shreya Desai',    url: 'https://github.com/shreyaaspires-cloud' },
       { name: 'Aaryan Raorane',  url: 'https://github.com/WisdomKingAR' }
     ],
@@ -50,7 +50,7 @@ export const PROJECTS = [
     imgAlt: 'CryoNex UI Preview',
     desc: 'CryoNex is a full-featured cold-chain logistics platform for critical pharmaceutical shipments, such as Stem Cells, Gene Therapies, and Monoclonal Antibodies. It delivers real-time telemetry, an interactive global shipment map (Leaflet.js), a guided procurement wizard, and an automated risk management engine. Persists states via browser local storage.',
     collaborators: [
-      { name: 'Tejas Kute', url: 'https://github.com/tejaskute284-dotcom', owner: true },
+      { name: 'Tejas Kute', url: 'https://github.com/tejaskute24', owner: true },
       { name: 'Miss Shreya Desai', url: 'https://github.com/shreyaaspires-cloud' },
       { name: 'Mr. Aaryan Raorane', url: 'https://github.com/WisdomKingAR' }
     ],
@@ -68,7 +68,7 @@ export const PROJECTS = [
     imgAlt: 'NexusChat UI Preview',
     desc: 'NexusChat is a modern messaging app with a Python FastAPI backend and React frontend. It implements secure JWT authentication, Bcrypt password hashing, instant WebSocket messaging, and MongoDB for persistent storage.',
     collaborators: [
-      { name: 'Tejas Kute', url: 'https://github.com/tejaskute284-dotcom', owner: true },
+      { name: 'Tejas Kute', url: 'https://github.com/tejaskute24', owner: true },
       { name: 'Miss Shreya Desai', url: 'https://github.com/shreyaaspires-cloud' },
       { name: 'Mr. Aaryan Raorane', url: 'https://github.com/WisdomKingAR' }
     ],
@@ -86,7 +86,7 @@ export const PROJECTS = [
     imgAlt: 'HSMMS — Housing Society Maintenance Management System UI Preview',
     desc: 'Built during the internship at Aerus Infotech Solutions, HSMMS is a role-based society management platform covering 8 functional modules for Admin, Resident, Staff, and Security Guard personas. Integrates Express REST API and a MySQL database.',
     collaborators: [
-      { name: 'Tejas Kute', url: 'https://github.com/tejaskute284-dotcom', owner: true },
+      { name: 'Tejas Kute', url: 'https://github.com/tejaskute24', owner: true },
       { name: 'Miss Shreya Desai', url: 'https://github.com/shreyaaspires-cloud' },
       { name: 'Mr. Aaryan Raorane', url: 'https://github.com/WisdomKingAR' }
     ],
