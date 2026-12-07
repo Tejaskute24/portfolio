@@ -153,64 +153,6 @@ app.get('/api/github', async (_req, res) => {
   });
 });
 
-// Contact form endpoint (server-side validation + Web3Forms relay)
-app.post('/api/contact', async (req, res) => {
-  const name = String(req.body?.name || '').trim();
-  const email = String(req.body?.email || '').trim();
-  const subject = String(req.body?.subject || '').trim();
-  const message = String(req.body?.message || '').trim();
-
-  if (!name || name.length < 2) {
-    return res.status(400).json({ success: false, message: 'Please enter your name (at least 2 characters).' });
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  if (!email || !emailRegex.test(email)) {
-    return res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
-  }
-
-  if (!message || message.length < 10) {
-    return res.status(400).json({ success: false, message: 'Please enter a message (at least 10 characters).' });
-  }
-
-  try {
-    const accessKey = process.env.WEB3FORMS_ACCESS_KEY || '9b2c39fa-5b12-4217-a068-07e3a9fa05f4';
-    const response = await fetchWithTimeout('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-      },
-      body: JSON.stringify({
-        access_key: accessKey,
-        name,
-        email,
-        subject: `[Portfolio Contact] ${subject || 'New Inquiry'}`,
-        message,
-        from_name: `${name} (Portfolio Website)`
-      })
-    });
-
-    const result = await response.json();
-    if (response.ok && result.success) {
-      return res.json({
-        success: true,
-        message: 'Message sent successfully! Notification delivered to Tejas.'
-      });
-    }
-
-    return res.status(502).json({
-      success: false,
-      message: result.message || 'Upstream mail service rejected the request.'
-    });
-  } catch {
-    return res.status(502).json({
-      success: false,
-      message: 'Delivery failed due to a network or API error. Please email tejaskute284@gmail.com directly.'
-    });
-  }
-});
-
 // Serve static assets & built React bundle in production
 const distDir = path.join(ROOT_DIR, 'dist');
 const assetsDir = path.join(ROOT_DIR, 'assets');

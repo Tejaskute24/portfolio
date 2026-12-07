@@ -5,7 +5,7 @@ import { GITHUB_STATS } from '../data/githubStats.js';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '', botcheck: false });
   const [status, setStatus] = useState({ type: '', text: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -44,6 +44,15 @@ export default function Contact() {
       return;
     }
 
+    if (formData.botcheck) return;
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+    if (!accessKey) {
+      console.error('Missing VITE_WEB3FORMS_KEY environment variable.');
+      setStatus({ type: 'error', text: '✕ Contact form is not configured. Please email tejaskute284@gmail.com directly.' });
+      return;
+    }
+
     setIsSubmitting(true);
     setStatus({ type: 'loading', text: 'Sending message to Tejas...' });
 
@@ -51,29 +60,39 @@ export default function Contact() {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 12000);
 
-      const res = await fetch('/api/contact', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         signal: controller.signal,
-        body: JSON.stringify({ name, email, subject, message })
+        body: JSON.stringify({
+          access_key: accessKey,
+          name,
+          email,
+          subject: `[Portfolio Contact] ${subject || 'New Inquiry'}`,
+          message,
+          from_name: `${name} (Portfolio Website)`,
+          botcheck: formData.botcheck
+        })
       });
 
       clearTimeout(timeoutId);
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setStatus({ type: 'success', text: `✓ ${data.message}` });
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setStatus({ type: 'success', text: '✓ Message sent successfully! Notification delivered to Tejas.' });
+        setFormData({ name: '', email: '', subject: '', message: '', botcheck: false });
       } else {
+        console.error('Web3Forms rejected submission:', data);
         setStatus({
           type: 'error',
-          text: `✕ ${data.message || 'Delivery failed. Please email tejaskute284@gmail.com directly.'}`
+          text: `✕ ${data.message || 'Unable to send message. Please try again.'}`
         });
       }
-    } catch {
+    } catch (err) {
+      console.error('Contact form submission failed:', err);
       setStatus({
         type: 'error',
-        text: '✕ Delivery failed due to a network or server error. Please email tejaskute284@gmail.com directly.'
+        text: '✕ Delivery failed due to a network error. Please email tejaskute284@gmail.com directly.'
       });
     } finally {
       setIsSubmitting(false);
@@ -159,6 +178,17 @@ export default function Contact() {
 
           <div className="lg:col-span-7">
             <form onSubmit={handleSubmit} className="space-y-6 premium-card" noValidate>
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={formData.botcheck}
+                onChange={(e) => setFormData((prev) => ({ ...prev, botcheck: e.target.checked }))}
+                className="hidden"
+                style={{ display: 'none' }}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name-input" className="block text-[11px] font-mono text-textMuted uppercase tracking-wider mb-2">
