@@ -255,14 +255,14 @@ export default function GitHubStats() {
         } else {
           setStats((prev) => ({
             ...prev,
-            contributions: null,
             summaryText: `${total} contributions in the last year`,
-            statusMessage: 'Contribution graph temporarily unavailable.'
+            statusMessage: null
           }));
         }
       } catch {
         if (cancelled) return;
-        /* ── Graceful fallback: show static numbers, hide graph ── */
+        /* ── Keep cached or fallback contribution matrix on network failure ── */
+        setStats((prev) => ({ ...prev, statusMessage: null }));
         setStats((prev) => ({
           ...prev,
           contributions: null,
